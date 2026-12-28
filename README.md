@@ -1,6 +1,6 @@
 # Synkaeon for OnePlus 12R (aston)
 
-This `synkaeon-q2` device tree targets OP5D35L1, project 23861. It is based on [OnePlus12R-development seventeen](https://github.com/OnePlus12R-development/android_device_oneplus_aston/tree/seventeen).
+This `synkaeon-q2` device tree targets OP5D35L1, project 23861. It is based on [OnePlus12R-development seventeen-qpr2](https://github.com/OnePlus12R-development/android_device_oneplus_aston/tree/seventeen-qpr2).
 
 ## Start a build
 
