@@ -1,6 +1,6 @@
 # Synkaeon for OnePlus 12R (aston)
 
-This `synkaeon` device tree targets OP5D35L1, project 23861. It is based on [OnePlus12R-development seventeen](https://github.com/OnePlus12R-development/android_device_oneplus_aston/tree/seventeen).
+This `synkaeon-q2` device tree targets OP5D35L1, project 23861. It is based on [OnePlus12R-development seventeen](https://github.com/OnePlus12R-development/android_device_oneplus_aston/tree/seventeen).
 
 ## Start a build
 
@@ -13,7 +13,7 @@ The device tree and Synkaeon roomservice supply the dependencies. Use Bash and c
 ~~~bash
 git lfs install --skip-repo
 for project in android_device_oneplus_aston android_device_oneplus_sm8550-common; do
-    git ls-remote --exit-code "https://github.com/matp65/$project.git" refs/heads/synkaeon || break
+    git ls-remote --exit-code "https://github.com/matp65/$project.git" refs/heads/synkaeon-q2 || break
 done
 git ls-remote --exit-code https://github.com/matp65/android_packages_apps_OplusParts.git refs/heads/cnb-q2
 ~~~
@@ -21,13 +21,13 @@ git ls-remote --exit-code https://github.com/matp65/android_packages_apps_OplusP
 Check that all three commands returned a commit before starting the download. From a new workspace, run the following commands.
 
 ~~~bash
-mkdir -p "$HOME/android/synkaeon-manual-aston"
-cd "$HOME/android/synkaeon-manual-aston"
+mkdir -p "$HOME/android/synkaeon-q2-manual-aston"
+cd "$HOME/android/synkaeon-q2-manual-aston"
 repo init -u https://github.com/Synkaeon/manifest -b cnb --git-lfs
 mkdir -p .repo/local_manifests
 cat > .repo/local_manifests/aston.xml <<'XML'
 <manifest>
-  <project path="device/oneplus/aston" name="matp65/android_device_oneplus_aston" remote="github-non-los" revision="refs/heads/synkaeon" />
+  <project path="device/oneplus/aston" name="matp65/android_device_oneplus_aston" remote="github-non-los" revision="refs/heads/synkaeon-q2" />
 </manifest>
 XML
 repo sync -c -j8 --no-clone-bundle --no-tags
@@ -46,8 +46,8 @@ Synkaeon [`cnb`](https://github.com/Synkaeon/manifest/tree/cnb) includes [Surfac
 Run these commands outside the Android checkout to build pinned revisions.
 
 ~~~bash
-git clone -b synkaeon https://github.com/matp65/android_local_manifests.git "$HOME/12r-manifests-synkaeon"
-cd "$HOME/12r-manifests-synkaeon"
+git clone -b synkaeon-q2 https://github.com/matp65/android_local_manifests.git "$HOME/12r-manifests-synkaeon-q2"
+cd "$HOME/12r-manifests-synkaeon-q2"
 ./build.sh aston
 ~~~
 
@@ -59,4 +59,4 @@ For incremental builds use `./build.sh aston --build-only`.
 
 ## OTA updates
 
-Check `synkaeon.updater.uri` in `device.mk` before distributing a build. Independent builds need their own signing keys and a matching update feed. See [OTA.md](https://github.com/matp65/android_device_oneplus_sm8550-common/blob/synkaeon/OTA.md) for the feed and changelog settings.
+Check `synkaeon.updater.uri` in `device.mk` before distributing a build. Independent builds need their own signing keys and a matching update feed. See [OTA.md](https://github.com/matp65/android_device_oneplus_sm8550-common/blob/synkaeon-q2/OTA.md) for the feed and changelog settings.
