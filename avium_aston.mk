@@ -10,10 +10,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from aston device
 $(call inherit-product, device/oneplus/aston/device.mk)
 
-# Evolution X
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# AviumUI
+AVIUM_MAINTAINER ?= matp65
+AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 8 Gen 2
+AVIUM_SETTINGS_DEVICE_CODENAME := aston
+WITH_GMS ?= false
 
-PRODUCT_NAME := lineage_aston
+$(call inherit-product, vendor/avium/config/common_full_phone.mk)
+
+PRODUCT_NAME := avium_aston
 PRODUCT_DEVICE := aston
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus
